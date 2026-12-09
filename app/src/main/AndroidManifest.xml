@@ -7,6 +7,14 @@
         android:theme="@android:style/Theme.Material.NoActionBar">
 
         <activity
+            android:name=".DpiActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SensitivityActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".AimTrainerActivity"
             android:exported="false" />
 
