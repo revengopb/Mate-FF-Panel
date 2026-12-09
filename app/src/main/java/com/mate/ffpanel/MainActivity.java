@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
         addSection("SENSITIVITY");
         addTool("Sensitivity Manager", "Save and load presets");
         addTool("DPI Guide", "Learn about display density");
-        addTool("HUD Customizer", "Plan your custom HUD");
+        addTool("HUD Customizer", "Plan and save your HUD");
 
         addSection("SETTINGS");
         addTool("Saved Presets", "Manage configurations");
@@ -120,8 +120,8 @@ public class MainActivity extends Activity {
 
         LinearLayout.LayoutParams params =
             new LinearLayout.LayoutParams(-1, -2);
-        params.setMargins(0, 8, 0, 8);
 
+        params.setMargins(0, 8, 0, 8);
         root.addView(card, params);
     }
 
@@ -152,6 +152,11 @@ public class MainActivity extends Activity {
             case "DPI Guide":
                 startActivity(new Intent(this,
                     DpiActivity.class));
+                break;
+
+            case "HUD Customizer":
+                startActivity(new Intent(this,
+                    HudActivity.class));
                 break;
 
             case "About Mate FF":
