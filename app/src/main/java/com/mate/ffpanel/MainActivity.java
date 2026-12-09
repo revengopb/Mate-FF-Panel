@@ -40,19 +40,16 @@ public class MainActivity extends Activity {
         addSubtitle("ANDROID GAMING UTILITY");
 
         addSection("AIM TRAINING");
-
         addTool("Aim Practice", "Practice target tracking");
         addTool("Headshot Practice", "Improve aiming skills");
-        addTool("Reaction Test", "Test your reaction speed");
+        addTool("Reaction Test", "Test reaction speed");
 
         addSection("SENSITIVITY");
-
         addTool("Sensitivity Manager", "Save and load presets");
-        addTool("DPI Guide", "View Android DPI information");
+        addTool("DPI Guide", "Learn about display density");
         addTool("HUD Customizer", "Plan your custom HUD");
 
         addSection("SETTINGS");
-
         addTool("Saved Presets", "Manage configurations");
         addTool("About Mate FF", "Version 1.0.0");
 
@@ -60,7 +57,6 @@ public class MainActivity extends Activity {
     }
 
     void addTitle(String value) {
-
         TextView title = new TextView(this);
         title.setText(value);
         title.setTextColor(blue);
@@ -68,36 +64,30 @@ public class MainActivity extends Activity {
         title.setTypeface(null, Typeface.BOLD);
         title.setGravity(Gravity.CENTER);
         title.setPadding(0, 20, 0, 8);
-
         root.addView(title);
     }
 
     void addSubtitle(String value) {
-
         TextView text = new TextView(this);
         text.setText(value);
         text.setTextColor(Color.LTGRAY);
         text.setTextSize(12);
         text.setGravity(Gravity.CENTER);
         text.setPadding(0, 8, 0, 20);
-
         root.addView(text);
     }
 
     void addSection(String value) {
-
         TextView section = new TextView(this);
         section.setText(value);
         section.setTextColor(blue);
         section.setTextSize(16);
         section.setTypeface(null, Typeface.BOLD);
         section.setPadding(0, 22, 0, 10);
-
         root.addView(section);
     }
 
     void addTool(String name, String description) {
-
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(18, 16, 18, 16);
@@ -130,57 +120,53 @@ public class MainActivity extends Activity {
 
         LinearLayout.LayoutParams params =
             new LinearLayout.LayoutParams(-1, -2);
-
         params.setMargins(0, 8, 0, 8);
 
         root.addView(card, params);
     }
 
     GradientDrawable createBackground(int color) {
-
         GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(color);
         drawable.setCornerRadius(20);
         drawable.setStroke(1, blue);
-
         return drawable;
     }
 
     void openTool(String name) {
 
-        if (name.equals("Aim Practice")
-                || name.equals("Headshot Practice")
-                || name.equals("Reaction Test")) {
+        switch (name) {
 
-            startActivity(new Intent(
-                this, AimTrainerActivity.class
-            ));
+            case "Aim Practice":
+            case "Headshot Practice":
+            case "Reaction Test":
+                startActivity(new Intent(this,
+                    AimTrainerActivity.class));
+                break;
 
-        } else if (name.equals("Sensitivity Manager")) {
+            case "Sensitivity Manager":
+                startActivity(new Intent(this,
+                    SensitivityActivity.class));
+                break;
 
-            startActivity(new Intent(
-                this, SensitivityActivity.class
-            ));
+            case "DPI Guide":
+                startActivity(new Intent(this,
+                    DpiActivity.class));
+                break;
 
-        } else if (name.equals("About Mate FF")) {
+            case "About Mate FF":
+                new android.app.AlertDialog.Builder(this)
+                    .setTitle("Mate FF Panel")
+                    .setMessage("Version: 1.0.0\nAndroid Gaming Utility")
+                    .setPositiveButton("OK", null)
+                    .show();
+                break;
 
-            new android.app.AlertDialog.Builder(this)
-                .setTitle("Mate FF Panel")
-                .setMessage(
-                    "Version: 1.0.0\n\n" +
-                    "Android Gaming Utility\n" +
-                    "Created by Mate FF"
-                )
-                .setPositiveButton("OK", null)
-                .show();
-
-        } else {
-
-            Toast.makeText(
-                this,
-                name + " coming soon!",
-                Toast.LENGTH_SHORT
-            ).show();
+            default:
+                Toast.makeText(this,
+                    name + " coming soon!",
+                    Toast.LENGTH_SHORT).show();
+                break;
         }
     }
 }
