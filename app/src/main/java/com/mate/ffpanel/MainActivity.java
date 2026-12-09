@@ -1,4 +1,3 @@
-
 package com.mate.ffpanel;
 
 import android.app.Activity;
@@ -8,7 +7,6 @@ import android.graphics.Typeface;
 import android.content.Intent;
 import android.view.Gravity;
 import android.widget.*;
-import android.view.View;
 import android.graphics.drawable.GradientDrawable;
 
 public class MainActivity extends Activity {
@@ -43,33 +41,20 @@ public class MainActivity extends Activity {
 
         addSection("AIM TRAINING");
 
-        addTool("Aim Practice",
-                "Practice target tracking");
-
-        addTool("Headshot Practice",
-                "Improve your aiming skills");
-
-        addTool("Reaction Test",
-                "Test your reaction speed");
+        addTool("Aim Practice", "Practice target tracking");
+        addTool("Headshot Practice", "Improve aiming skills");
+        addTool("Reaction Test", "Test your reaction speed");
 
         addSection("SENSITIVITY");
 
-        addTool("Sensitivity Manager",
-                "Save custom sensitivity presets");
-
-        addTool("DPI Guide",
-                "View Android DPI information");
-
-        addTool("HUD Customizer",
-                "Plan your custom HUD layout");
+        addTool("Sensitivity Manager", "Save and load presets");
+        addTool("DPI Guide", "View Android DPI information");
+        addTool("HUD Customizer", "Plan your custom HUD");
 
         addSection("SETTINGS");
 
-        addTool("Saved Presets",
-                "Manage your configurations");
-
-        addTool("About Mate FF",
-                "Version 1.0.0");
+        addTool("Saved Presets", "Manage configurations");
+        addTool("About Mate FF", "Version 1.0.0");
 
         addSubtitle("MATE FF PANEL • VERSION 1.0.0");
     }
@@ -167,12 +152,15 @@ public class MainActivity extends Activity {
                 || name.equals("Headshot Practice")
                 || name.equals("Reaction Test")) {
 
-            Intent intent = new Intent(
-                MainActivity.this,
-                AimTrainerActivity.class
-            );
+            startActivity(new Intent(
+                this, AimTrainerActivity.class
+            ));
 
-            startActivity(intent);
+        } else if (name.equals("Sensitivity Manager")) {
+
+            startActivity(new Intent(
+                this, SensitivityActivity.class
+            ));
 
         } else if (name.equals("About Mate FF")) {
 
